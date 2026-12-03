@@ -298,10 +298,10 @@ export async function sendQrEmail(
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(finalAddress)}`;
 
   let posterAttachment = null;
-  const posterPath = path.join(process.cwd(), "assets", "raiz-poster.png");
+  const posterPath = path.join(process.cwd(), "assets", "raiz-poster-mail.png");
   if (fs.existsSync(posterPath)) {
     posterAttachment = {
-      filename: "raiz-poster.png",
+      filename: "raiz-poster-mail.png",
       path: posterPath,
       cid: "raizposter@telasapp",
       contentDisposition: "inline" as const,

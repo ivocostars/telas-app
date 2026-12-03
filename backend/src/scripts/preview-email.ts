@@ -14,11 +14,11 @@ async function preview() {
   const outDir = path.resolve(backendDir, "..", "docs", "raiz-style");
   fs.mkdirSync(outDir, { recursive: true });
 
-  const posterSource = path.join(backendDir, "assets", "raiz-poster.png");
+  const posterSource = path.join(backendDir, "assets", "raiz-poster-mail.png");
   const mapSource = fs.existsSync(path.join(backendDir, "assets", "map-raiz.jpg"))
     ? path.join(backendDir, "assets", "map-raiz.jpg")
     : path.join(backendDir, "assets", "map.jpg");
-  const posterTarget = path.join(outDir, "raiz-poster.png");
+  const posterTarget = path.join(outDir, "raiz-poster-mail.png");
   const mapTarget = path.join(outDir, "map-preview.jpg");
 
   if (fs.existsSync(posterSource)) fs.copyFileSync(posterSource, posterTarget);
@@ -40,7 +40,7 @@ async function preview() {
     finalAddress: "Club Palmar Liniers, Palmar 7035",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Club+Palmar+Liniers%2C+Palmar+7035",
     qrSrc: "qr-preview.png",
-    posterSrc: fs.existsSync(posterTarget) ? "raiz-poster.png" : null,
+    posterSrc: fs.existsSync(posterTarget) ? "raiz-poster-mail.png" : null,
     mapSrc: fs.existsSync(mapTarget) ? "map-preview.jpg" : null,
   });
 

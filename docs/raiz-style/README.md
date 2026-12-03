@@ -17,7 +17,7 @@ Aplicación del estilo del afiche de RAÍZ a la página pública del evento y al
 
 - Template: `backend/src/services/email.ts` (`buildRaizEmailHtml` + `sendQrEmail`).
 - Asunto: `RAÍZ — Muestra de telas de verano`.
-- Afiche inline por CID: `backend/assets/raiz-poster.png`.
+- Afiche inline por CID: `backend/assets/raiz-poster-mail.png` (recorte sin precio; la página sigue usando el afiche completo).
 - Mapa con duotono cálido para integrarse a la paleta: `backend/assets/map-raiz.jpg`.
 - Incluye QR personal, datos del evento en texto, mapa y versión mobile. Sin CTA ni precio.
 - Preview local: `docs/raiz-style/raiz-mail-preview.html`.
