@@ -18,7 +18,7 @@ Aplicación del estilo del afiche de RAÍZ a la página pública del evento y al
 - Template: `backend/src/services/email.ts` (`buildRaizEmailHtml` + `sendQrEmail`).
 - Afiche inline por CID: `backend/assets/raiz-poster.png`.
 - Mapa con duotono cálido para integrarse a la paleta: `backend/assets/map-raiz.jpg`.
-- Incluye QR personal, datos del evento en texto, CTA dorado a `/evento`, mapa y versión mobile.
+- Incluye QR personal, datos del evento en texto, mapa y versión mobile. Sin CTA ni precio.
 - Preview local: `docs/raiz-style/raiz-mail-preview.html`.
 
 ```bash

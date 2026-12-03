@@ -28,9 +28,7 @@ const RAIZ = {
   venue: "Club Palmar Liniers",
   address: "Palmar 7035",
   city: "Liniers, Buenos Aires",
-  price: "$20.000",
   claim: "¡No te lo pierdas!",
-  siteUrl: "https://telas.costarojas.com/evento",
 };
 
 function escapeHtml(value: string): string {
@@ -52,7 +50,6 @@ export interface RaizEmailData {
   qrSrc: string;
   posterSrc: string | null;
   mapSrc?: string | null;
-  eventUrl?: string;
 }
 
 /**
@@ -73,7 +70,6 @@ export function buildRaizEmailHtml(data: RaizEmailData): string {
     qrSrc,
     posterSrc,
     mapSrc,
-    eventUrl = RAIZ.siteUrl,
   } = data;
 
   const safeName = escapeHtml(spectatorName);
@@ -81,7 +77,6 @@ export function buildRaizEmailHtml(data: RaizEmailData): string {
   const safeAddress = escapeHtml(finalAddress);
   const safeDate = escapeHtml(formattedDate);
   const safeMapsUrl = escapeHtml(googleMapsUrl);
-  const safeEventUrl = escapeHtml(eventUrl);
 
   const guestHtml = safeAlumna
     ? `<tr>
@@ -130,9 +125,7 @@ export function buildRaizEmailHtml(data: RaizEmailData): string {
   const posterHeader = posterSrc
     ? `<tr>
         <td style="padding:0;line-height:0;background-color:#140d08;">
-          <a href="${safeEventUrl}" target="_blank" style="text-decoration:none;">
-            <img src="${posterSrc}" alt="RAÍZ — Muestra de fin de año. Acrobacia en telas y aro. Sábado 19/12, 20:30 hs. Club Palmar Liniers, Palmar 7035. Entradas anticipadas $20.000." width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;" />
-          </a>
+            <img src="${posterSrc}" alt="RAÍZ — Muestra de fin de año. Acrobacia en telas y aro. Sábado 19/12, 20:30 hs. Club Palmar Liniers, Palmar 7035." width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;" />
         </td>
       </tr>`
     : `<tr>
@@ -179,7 +172,7 @@ export function buildRaizEmailHtml(data: RaizEmailData): string {
 </head>
 <body style="margin:0;padding:0;background-color:#140d08;" bgcolor="#140d08">
   <div style="display:none;font-size:1px;color:#140d08;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">
-    Tu entrada para RAÍZ. Sábado 19/12, 20:30 hs, Club Palmar Liniers, Palmar 7035. Entradas anticipadas $20.000.
+    Tu entrada para RAÍZ. Sábado 19/12, 20:30 hs, Club Palmar Liniers, Palmar 7035.
   </div>
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#140d08;" bgcolor="#140d08">
@@ -222,10 +215,6 @@ export function buildRaizEmailHtml(data: RaizEmailData): string {
                   <td style="padding:8px 0;border-bottom:1px solid #3a2415;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#c99652;vertical-align:top;">Lugar</td>
                   <td style="padding:8px 0 8px 18px;border-bottom:1px solid #3a2415;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#f6e7c8;text-align:right;">${RAIZ.venue}<br><span style="color:#d9c6a5;">${safeAddress}</span></td>
                 </tr>
-                <tr>
-                  <td style="padding:8px 0;border-bottom:1px solid #3a2415;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#c99652;vertical-align:top;">Entrada anticipada</td>
-                  <td style="padding:8px 0 8px 18px;border-bottom:1px solid #3a2415;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.4;color:#f2a33a;text-align:right;">${RAIZ.price}</td>
-                </tr>
               </table>
             </td>
           </tr>
@@ -243,19 +232,6 @@ export function buildRaizEmailHtml(data: RaizEmailData): string {
                 </tr>
               </table>
               <p style="margin:14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#a98d6c;">Guardá este correo o mostrá el QR desde tu teléfono el día del evento.</p>
-            </td>
-          </tr>
-
-          <tr>
-            <td class="px" style="padding:26px 32px 0;text-align:center;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" class="btn" style="background-color:#f2a33a;">
-                <tr>
-                  <td style="padding:16px 30px;text-align:center;">
-                    <a href="${safeEventUrl}" target="_blank" style="display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;line-height:1.2;letter-spacing:2px;text-transform:uppercase;color:#1b1007;text-decoration:none;">Ver la página del evento</a>
-                  </td>
-                </tr>
-              </table>
-              <p style="margin:14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#a98d6c;">Todos los detalles, el afiche y la información para compartir están en la web.</p>
             </td>
           </tr>
 
@@ -368,7 +344,7 @@ DTSTART:20261219T233000Z
 DTEND:20261220T023000Z
 SUMMARY:RAÍZ — Muestra de fin de año
 LOCATION:${finalAddress}
-DESCRIPTION:Acrobacia en telas y aro. Entradas anticipadas $20.000. Más información: ${RAIZ.siteUrl}
+DESCRIPTION:Acrobacia en telas y aro. Muestra de fin de año.
 END:VEVENT
 END:VCALENDAR`;
 
