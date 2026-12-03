@@ -2,5 +2,15 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "devCommand": "npm run dev",
-  "framework": "vite"
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/evento",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/raiz",
+      "destination": "/index.html"
+    }
+  ]
 }
