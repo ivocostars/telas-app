@@ -479,7 +479,7 @@ router.post("/:id/email", authenticate, requireAdmin, async (req: Request, res: 
 
     await sendQrEmail(
       spectator.email,
-      "Tu entrada para RAÍZ — sábado 19/12, 20:30 hs",
+      "RAÍZ — Muestra de telas de verano",
       qrBuffer,
       spectator.nombreCompleto,
       spectator.alumnaInvitada,
